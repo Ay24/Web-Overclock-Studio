@@ -1,0 +1,23 @@
+{
+  "uid": "e3f9cfe03c0e4aa79570cfd2402e65fd",
+  "name": "Logitech MX Master 3S",
+  "author": "Krystian",
+  "source_url": "https://sketchfab.com/3d-models/logitech-mx-master-3s-e3f9cfe03c0e4aa79570cfd2402e65fd",
+  "project": "https://github.com/seryi882/sketchfab-downloader-extension",
+  "format": "glb",
+  "geometry_count": 5,
+  "skipped_geometries": [],
+  "textures_downloaded": 0,
+  "textures_skipped": true,
+  "pack_mode": "glb",
+  "max_texture_edge": "original",
+  "textures_embedded_in_glb": 0,
+  "animation_count": 0,
+  "skeleton_count": 0,
+  "bone_count": 0,
+  "files": [
+    "Logitech_MX_Master_3S.glb",
+    "README.txt"
+  ],
+  "note": "Open the .glb. See README.txt."
+}
