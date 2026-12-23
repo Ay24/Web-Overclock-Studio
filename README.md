@@ -14,18 +14,19 @@ An interactive 3D WebGL product showcase and hardware inspection studio built wi
 - **Frontend**: HTML5, CSS3, JavaScript
 - **Tooling**: Node.js, Python
 
-## Getting Started
+## Run the 3D preview
 
-Serve the project locally using Node.js or any static HTTP server:
+Run `node server.js` and open [the preview](http://127.0.0.1:8000). The preview includes the gesture sandbox.
 
-```bash
-node server.js
+## Run XS Flow Plus Studio on Windows
+
+The native app adds the system tray, mouse gestures, foreground app profiles, and the XS Flow Plus HID bridge.
+
+```powershell
+python -m pip install -r native/requirements.txt
+python native/xsflow_studio.py
 ```
 
-Or with Python:
+Open the studio from the tray icon. It uses port 57124 when available and selects a free loopback port when another studio already uses that port. In the Gestures tab, set the flick distance from 5 to 100 pixels and optionally enable right-click + vertical scroll for volume. Select **Save gesture settings** to apply these controls to the Windows gesture engine.
 
-```bash
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000` in your browser.
+To build the portable executable, install PyInstaller and run `python -m PyInstaller native/XSFlowPlusStudio.spec`.

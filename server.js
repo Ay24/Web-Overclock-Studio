@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = 57124;
+const PORT = 8000;
 const DIR = __dirname;
 
 const MIME = {
@@ -31,15 +31,22 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  let reqPath = decodeURI(req.url.split('?')[0]);
+  let reqPath;
+  try {
+    reqPath = decodeURIComponent(req.url.split('?')[0]);
+  } catch {
+    res.writeHead(400);
+    res.end('Invalid URL');
+    return;
+  }
   if (reqPath === '/' || reqPath === '') reqPath = '/index.html';
 
-  const filePath = path.join(DIR, reqPath);
-
-  // Security: prevent path traversal
-  if (!filePath.startsWith(DIR)) {
-    res.writeHead(403);
-    res.end('Forbidden');
+  const filePath = path.resolve(DIR, '.' + reqPath);
+  const relativePath = path.relative(DIR, filePath);
+  const previewFiles = ['index.html', 'three.min.js', 'GLTFLoader.js', 'OrbitControls.js', 'mouse.glb'];
+  if (!previewFiles.includes(relativePath) && !relativePath.startsWith('images' + path.sep)) {
+    res.writeHead(404);
+    res.end('404 Not Found');
     return;
   }
 
@@ -60,10 +67,23 @@ const server = http.createServer((req, res) => {
     });
 
     const stream = fs.createReadStream(filePath);
+    stream.on("error", () => res.destroy());
     stream.pipe(res);
   });
 });
 
+server.on('error', (error) => {
+  console.error(`Unable to start the preview on port ${PORT}: ${error.message}`);
+  process.exitCode = 1;
+});
+
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`[+] XS Flow Plus Pro 3D Studio active on http://127.0.0.1:${PORT}`);
+  const url = `http://127.0.0.1:${PORT}`;
+  console.log(`XS Flow Plus 3D preview available at ${url}`);
+  if (process.platform === 'win32' && process.argv.includes('--open')) {
+    const { execFile } = require('child_process');
+    execFile('rundll32.exe', ['url.dll,FileProtocolHandler', url], { windowsHide: true }, (error) => {
+      if (error) console.error(`Open ${url} in your browser.`);
+    });
+  }
 });
